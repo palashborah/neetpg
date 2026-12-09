@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete NEET PG / INI-CET / FMGE 2026 Animated Syllabus</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'float-slow': 'float 16s ease-in-out infinite',
+            'float-delayed': 'float 20s ease-in-out 5s infinite',
+            'pulse-glow': 'pulseGlow 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'shimmer': 'shimmer 3s linear infinite',
+            'fade-up': 'fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(35px, -25px) scale(1.07)' },
+              '66%': { transform: 'translate(-25px, 22px) scale(0.94)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+              '50%': { opacity: '0.84', transform: 'scale(1.04)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Glassmorphism Surfaces */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.66);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.28s ease;
+    }
+    html:not(.dark) .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.12);
+    }
+    .glass-card:hover {
+      transform: translateY(-5px) scale(1.008);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 22px 42px -14px rgba(6, 182, 212, 0.22);
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    html:not(.dark) .glass-panel {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    /* Animated Shimmer Bar */
+    .progress-gradient {
+      background: linear-gradient(90deg, #06b6d4, #3b82f6, #10b981, #06b6d4);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    /* SVG Ring Transition */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Smooth Accordion Animation */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-content.is-open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.28s ease;
+    }
+    .is-open-btn .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1200 { perspective: 1200px; }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+
+    /* Modal Slide-Up Zoom */
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal-in {
+      animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.32); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#060913] dark:text-slate-100 min-h-screen transition-colors duration-300 selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Animated Ambient Gradient Mesh Orbs -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="absolute -top-28 -left-24 w-[28rem] h-[28rem] rounded-full bg-cyan-500/15 blur-3xl animate-float-slow"></div>
+    <div class="absolute top-1/3 -right-28 w-[30rem] h-[30rem] rounded-full bg-indigo-500/15 blur-3xl animate-float-delayed"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[26rem] h-[26rem] rounded-full bg-emerald-500/12 blur-3xl animate-float-slow"></div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+
+    <!-- TOP DASHBOARD HEADER -->
+    <header class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 shadow-2xl">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+        <!-- Left: Title & Exam Pattern Pills -->
+        <div class="space-y-2.5 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+              5-Source Master Tracker
+            </span>
+            <!-- Study Timer / Pomodoro Pill -->
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
+              <span>⏱️</span>
+              <span id="timer-display" class="font-mono tracking-tight">42:00</span>
+              <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-1.5 py-0.5 rounded-md bg-indigo-500/20 hover:bg-indigo-500/40 transition-colors">Start</button>
+              <button onclick="switchTimerPreset()" title="Switch between 42m NEET PG Section & 25m Sprint" class="px-1.5 py-0.5 rounded-md bg-indigo-500/20 hover:bg-indigo-500/40 transition-colors" id="timer-preset-btn">42m</button>
+              <button onclick="resetTimer()" title="Reset Timer" class="px-1 hover:text-rose-400">↺</button>
+            </div>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-blue-500 to-emerald-400 bg-clip-text text-transparent">
+            Complete NEET PG / INI-CET / FMGE 2026 Animated Syllabus
+          </h1>
+
+          <!-- Exam Pattern Quick Pills -->
+          <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-xl bg-rose-500/12 text-rose-600 dark:text-rose-300 border border-rose-500/25">
+              NEET PG 2026: 180 Qs | 720 Marks | 5×42m | +4/−1
+            </span>
+            <span class="px-2.5 py-1 rounded-xl bg-amber-500/12 text-amber-600 dark:text-amber-300 border border-amber-500/25">
+              INI-CET: 200 Qs
+            </span>
+            <span class="px-2.5 py-1 rounded-xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25">
+              FMGE: 300 Qs | No Negative
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Global Mastery SVG Ring + Reset + Theme -->
+        <div class="flex flex-wrap items-center gap-3.5 shrink-0">
+          <!-- Global Mastery Ring Card -->
+          <div class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-700/80">
+            <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+              <svg class="w-14 h-14" viewBox="0 0 56 56">
+                <circle cx="28" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="5" class="text-slate-200 dark:text-slate-800" />
+                <circle id="global-ring" cx="28" cy="28" r="23" fill="none" stroke="#06b6d4" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.51" stroke-dashoffset="144.51" class="progress-ring-circle" />
+              </svg>
+              <span id="global-pct" class="absolute text-xs font-extrabold text-cyan-600 dark:text-cyan-300">0%</span>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">Global Mastery</div>
+              <div class="text-sm font-extrabold text-slate-900 dark:text-white">
+                <span id="global-checked">0</span> / <span id="global-total">0</span> Topics
+              </div>
+              <button onclick="openResetConfirm()" class="text-[11px] font-semibold text-rose-500 hover:underline mt-0.5">
+                Reset Progress
+              </button>
+            </div>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme" class="p-3 rounded-2xl bg-slate-200/80 dark:bg-slate-800/90 border border-slate-300/60 dark:border-slate-700/80 text-slate-700 dark:text-amber-300 hover:scale-105 transition-transform">
+            <span id="theme-icon" class="text-lg">☀️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 VIEW MODE SWITCHER TABS -->
+      <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="inline-flex flex-wrap p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-900/90 border border-slate-300/60 dark:border-slate-800 gap-1">
+          <button id="tab-syllabus" onclick="setViewMode('syllabus')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
+            📚 Subject-Wise Syllabus (19)
+          </button>
+          <button id="tab-sources" onclick="setViewMode('sources')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            🗂️ Source-Wise Map (5 Books)
+          </button>
+          <button id="tab-flashcards" onclick="setViewMode('flashcards')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            ⚡ 3D Flashcards
+          </button>
+        </div>
+
+        <!-- Instant Live Search (Visible in Syllabus Mode) -->
+        <div id="search-wrapper" class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search subjects, units, PYQ topics, or pearls..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-900/85 border border-slate-300/70 dark:border-slate-700/80 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/60 transition-all"
+          />
+          <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold">✕</button>
+        </div>
+      </div>
+
+      <!-- PHASE, SOURCE & REPEATED FILTERS (Visible in Syllabus Mode) -->
+      <div id="syllabus-filters" class="mt-4 space-y-2.5">
+        <!-- Row 1: Phase Filters + Repeated Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Phase:</span>
+          <button data-phase="all" onclick="setPhaseFilter('all')" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-cyan-500 text-white shadow-sm">All (19)</button>
+          <button data-phase="Pre-Clinical" onclick="setPhaseFilter('Pre-Clinical')" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">Pre-Clinical (3)</button>
+          <button data-phase="Para-Clinical" onclick="setPhaseFilter('Para-Clinical')" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">Para-Clinical (5)</button>
+          <button data-phase="Clinical" onclick="setPhaseFilter('Clinical')" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">Clinical (11)</button>
+
+          <button id="btn-repeated-toggle" onclick="toggleRepeatedOnly()" class="ml-auto px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 hover:bg-rose-500/25">
+            🔥 Repeated PYQs Only: OFF
+          </button>
+        </div>
+
+        <!-- Row 2: Source Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Source:</span>
+          <button data-source="all" onclick="setSourceFilter('all')" class="source-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-500 text-white shadow-sm">All Sources (5)</button>
+          <button data-source="NEET PG 2026" onclick="setSourceFilter('NEET PG 2026')" class="source-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">NEET PG 2026</button>
+          <button data-source="NEET PG" onclick="setSourceFilter('NEET PG')" class="source-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">NEET PG 2018-25</button>
+          <button data-source="INI-CET" onclick="setSourceFilter('INI-CET')" class="source-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">INI-CET 2020-25</button>
+          <button data-source="FMGE" onclick="setSourceFilter('FMGE')" class="source-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">FMGE Part 1 & 2</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: SUBJECT-WISE SYLLABUS (19 SUBJECTS)                         -->
+    <!-- =================================================================== -->
+    <main id="view-syllabus">
+      <div id="subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Injected via JS -->
+      </div>
+      <div id="empty-state" class="hidden glass-panel rounded-3xl p-12 text-center my-8">
+        <div class="text-5xl mb-3">🔍</div>
+        <h3 class="text-xl font-bold mb-1">No matching subjects or topics found</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Try clearing your search or switching source/phase filters.</p>
+        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-white font-bold text-sm hover:bg-cyan-600 transition-colors">
+          Reset All Filters
+        </button>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: SOURCE-WISE MAP (5 BOOKS)                                   -->
+    <!-- =================================================================== -->
+    <section id="view-sources" class="hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="sources-grid">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: 3D FLASHCARDS ACTIVE RECALL                                 -->
+    <!-- =================================================================== -->
+    <section id="view-flashcards" class="hidden">
+      <div class="max-w-3xl mx-auto">
+        <!-- Controls Bar -->
+        <div class="glass-panel rounded-3xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="fc-subject-filter" onchange="buildFlashcardDeck()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              <option value="all">All 19 Subjects (57 High-Yield Cards)</option>
+            </select>
+            <span id="fc-counter" class="text-xs sm:text-sm font-extrabold text-cyan-600 dark:text-cyan-400">1 / 57</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="fc-got-it-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25">
+              ✅ Got It: 0
+            </span>
+            <span id="fc-review-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/25">
+              🔁 Review: 0
+            </span>
+            <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+              🔀 Shuffle
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div class="perspective-1200 w-full h-80 sm:h-96 cursor-pointer mb-6" onclick="flipFlashcard()">
+          <div id="flashcard-inner" class="flashcard-inner">
+            <!-- Front -->
+            <div class="flashcard-face glass-panel rounded-3xl p-7 sm:p-10 flex flex-col justify-between border-2 border-cyan-500/30 shadow-2xl">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-front-subject" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/25">
+                  Ch 01 • Anatomy
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Recall</span>
+              </div>
+              <div class="text-center my-auto px-2">
+                <p class="text-[11px] uppercase tracking-widest text-cyan-500 font-extrabold mb-3">Tap card or press Space to flip</p>
+                <h2 id="fc-front-text" class="text-xl sm:text-2xl font-extrabold leading-snug text-slate-900 dark:text-white">
+                  Loading...
+                </h2>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+                <span>⌨️ ← / → Navigate</span>
+                <span>Click to reveal ↻</span>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="flashcard-face flashcard-back glass-panel rounded-3xl p-7 sm:p-10 flex flex-col justify-between border-2 border-emerald-500/40 shadow-2xl">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-back-subject" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
+                  💎 High-Yield Pearl
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-500">Exam Answer</span>
+              </div>
+              <div class="my-auto px-2">
+                <p id="fc-back-text" class="text-base sm:text-xl font-semibold leading-relaxed text-slate-800 dark:text-slate-100 text-center">
+                  Loading...
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="event.stopPropagation(); markReviewAgain();" class="px-5 py-2.5 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/35 font-bold text-xs sm:text-sm hover:bg-amber-500/25 transition-all">
+                  🔁 Review Again
+                </button>
+                <button onclick="event.stopPropagation(); markGotIt();" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/30 hover:scale-105 active:scale-95 transition-transform">
+                  ✅ Got It! Next
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nav Buttons -->
+        <div class="flex items-center justify-center gap-3">
+          <button onclick="prevFlashcard()" class="px-5 py-2.5 rounded-2xl glass-panel font-bold text-xs sm:text-sm hover:border-cyan-500/50 transition-all">← Prev</button>
+          <button onclick="flipFlashcard()" class="px-6 py-2.5 rounded-2xl bg-cyan-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 hover:bg-cyan-600 transition-all">↻ Flip Card</button>
+          <button onclick="nextFlashcard()" class="px-5 py-2.5 rounded-2xl glass-panel font-bold text-xs sm:text-sm hover:border-cyan-500/50 transition-all">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-10 text-center text-xs text-slate-500 pb-6">
+      Mapped to MEDINK NEET PG (2018–2025), INI-CET (2020–2025), FMGE Part 1 & 2, and NEET PG 2026 Memory-Based Recall • Auto-saved locally
+    </footer>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SUBJECT DETAIL MODAL (EXPANDABLE SYLLABUS MODULES + PEARLS)         -->
+  <!-- =================================================================== -->
+  <div id="subject-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-md" onclick="closeModalOnBackdrop(event)">
+    <div class="glass-panel animate-modal-in w-full max-w-4xl max-h-[92vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-slate-300/40 dark:border-slate-700/80">
+      <!-- Modal Header -->
+      <div class="p-5 sm:p-6 border-b border-slate-200/80 dark:border-slate-800 flex items-start justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="modal-icon" class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl border shrink-0">🦴</div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="modal-number" class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Ch 01</span>
+              <span id="modal-phase" class="px-2.5 py-0.5 rounded-full text-xs font-bold">Pre-Clinical</span>
+              <span id="modal-meta" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400"></span>
+            </div>
+            <h2 id="modal-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Anatomy</h2>
+          </div>
+        </div>
+        <button onclick="closeModal()" aria-label="Close modal" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-rose-500/20 hover:text-rose-500 transition-colors font-bold">✕</button>
+      </div>
+
+      <!-- Subject Mastery Progress Bar + Controls -->
+      <div class="px-5 sm:px-6 py-3.5 bg-slate-100/70 dark:bg-slate-900/65 border-b border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex-1">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-slate-600 dark:text-slate-300">Subject Syllabus Mastery</span>
+            <span id="modal-progress-text" class="text-cyan-600 dark:text-cyan-400">0 / 0 (0%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div id="modal-progress-bar" class="h-full rounded-full progress-gradient transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="expandCollapseAllModules()" id="modal-expand-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+            ↕ Expand All
+          </button>
+          <button onclick="toggleAllInCurrentSubject()" id="modal-toggle-all" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition-colors">
+            ✓ Mark All Done
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1">
+        <!-- Expandable Syllabus Modules -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-slate-900 dark:text-white">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-500 text-xs">📖</span>
+              Complete Syllabus Modules & PYQ Hotspots
+            </h3>
+            <span class="text-[11px] font-semibold text-slate-400">Check off every topic</span>
+          </div>
+          <div id="modal-modules-list" class="space-y-3">
+            <!-- Accordions Injected Dynamically -->
+          </div>
+        </div>
+
+        <!-- High-Yield Exam Pearls -->
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-slate-900 dark:text-white mb-3">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-500/15 text-amber-500 text-xs">💎</span>
+            High-Yield Exam Pearls
+          </h3>
+          <div id="modal-pearls-list" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- Pearls Injected Dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Nav -->
+      <div class="px-5 sm:px-6 py-3.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between bg-slate-100/50 dark:bg-slate-900/50">
+        <button onclick="navigateModal(-1)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200/80 dark:bg-slate-800 hover:bg-cyan-500/20 transition-colors">← Prev Chapter</button>
+        <button onclick="navigateModal(1)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200/80 dark:bg-slate-800 hover:bg-cyan-500/20 transition-colors">Next Chapter →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM RESET CONFIRMATION MODAL (No browser confirm/alert) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="glass-panel animate-modal-in w-full max-w-md rounded-3xl p-6 border border-rose-500/35 shadow-2xl">
+      <div class="text-3xl mb-2">⚠️</div>
+      <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">Reset All Syllabus Progress?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-5">
+        This will uncheck all completed topics across all 19 subjects. This action cannot be undone.
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button onclick="closeResetConfirm()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">Cancel</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-500 text-white hover:bg-rose-600 transition-colors shadow-lg shadow-rose-500/25">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 5-SOURCE BOOK METADATA
+    // =========================================================================
+    const SOURCES_META = [
+      {
+        id: 'NEET PG 2026',
+        file: 'NEETPG-2026.pdf',
+        title: 'NEET PG 2026 Memory-Based Recall',
+        edition: '2026 Recall • 35 Curated Questions',
+        color: 'rose',
+        scope: 'Latest NBEMS pattern (180 Qs | 720 Marks | 5×42m sections | +4/−1). High-yield clinical & applied recall.',
+        chapters: 'Cross-subject recall: ENT (JNA), Microbiology (Cholera Cl−), Pharmacology (ATT/Bedaquiline), Medicine (Refractory Hypokalemia/Mg2+), Pediatrics (SAM/NRP), PSM (JE Cycle).',
+        highlights: [
+          { subId: 9, label: 'ENT: Juvenile Nasopharyngeal Angiofibroma (JNA) — No Biopsy Rule' },
+          { subId: 6, label: 'Microbiology: Cholera Diarrhea CFTR Chloride (Cl−) Channel' },
+          { subId: 5, label: 'Pharmacology: Bedaquiline ATP Synthase & Ethambutol Optic Neuritis' },
+          { subId: 11, label: 'Medicine: Refractory Hypokalemia → Check Magnesium' },
+          { subId: 13, label: 'Pediatrics: SAM Shakir Tape <11.5cm & 21% O2 NRP' }
+        ]
+      },
+      {
+        id: 'NEET PG',
+        file: 'NEETPG-Chapterwise.pdf',
+        title: 'MEDINK NEET PG Chapterwise (2018–2025)',
+        edition: '8-Year Chapterwise PYQ Bank',
+        color: 'cyan',
+        scope: 'All 19 subjects with high-yield weightage: Medicine (~45 Qs), Surgery (~45 Qs), OBG (~30 Qs), Pathology (~25 Qs), PSM (~25 Qs), Pharma/Micro (~20 Qs each).',
+        chapters: 'Ch 01 Anatomy through Ch 19 Psychiatry — Complete NBEMS clinical vignettes & image-based questions.',
+        highlights: [
+          { subId: 1, label: 'Anatomy: Couinaud Liver Segments (2,3,4) & Ulnar Nerve' },
+          { subId: 4, label: 'Pathology: MEN 2B Exceptions, INSM1 & Tumor Markers' },
+          { subId: 12, label: 'Surgery: Breast CA T4b vs T4d, Indirect Inguinal Hernia in Females' },
+          { subId: 15, label: 'OBG: PPH Drugs (NOT Dinoprostone) & Rotterdam PCOS' },
+          { subId: 18, label: 'Radiology: Tc-99m Sestamibi & NCCT KUB' }
+        ]
+      },
+      {
+        id: 'INI-CET',
+        file: 'INICET-Chapterwise.pdf',
+        title: 'MEDINK INI-CET Chapterwise (2020–2025)',
+        edition: 'AIIMS / JIPMER / PGIMER / NIMHANS • pp. 5–741',
+        color: 'amber',
+        scope: '200 Qs pattern with deep conceptual, match-the-following, assertion-reason, and image-based questions.',
+        chapters: 'Ch 01 Anatomy (pp. 5–42), Ch 02 Physio (43–79), Ch 03 Biochem (80–110), Ch 04 Patho (111–175), Ch 05 Pharma (176–220), Ch 06 FMT (221–249), Ch 07 Micro (250–299), Ch 08 PSM (300–332), Ch 09–19 Clinical (333–741).',
+        highlights: [
+          { subId: 2, label: 'Physiology: Bezold-Jarisch Reflex & Early DCT Osmolality' },
+          { subId: 3, label: 'Biochemistry: GSDs, Folate Trap & Liver Lacks Thiophorase' },
+          { subId: 7, label: 'FMT: Fetal Autopsy Sequence (Head → Thorax → Abdomen)' },
+          { subId: 17, label: 'Anaesthesia: Sugammadex for Rocuronium & Oculocardiac Reflex' },
+          { subId: 19, label: 'Psychiatry: Lithium Dose Increase in 3rd Trimester & Capgras' }
+        ]
+      },
+      {
+        id: 'FMGE',
+        file: 'FMGE-Chapterwise_compressed1.pdf',
+        title: 'MEDINK FMGE Chapterwise — Part 1',
+        edition: 'Pre-Clinical, Para-Clinical & Early Clinical • 300 Qs',
+        color: 'emerald',
+        scope: 'Covers Ch 01 Anatomy, Ch 02 Physiology, Ch 03 Biochemistry, Ch 04 Pathology, Ch 05 Pharmacology, Ch 06 Microbiology, Ch 07 PSM, Ch 08 ENT, Ch 09 Ophthalmology, Ch 10 FMT, Ch 11 Medicine.',
+        chapters: 'High-frequency one-liners, clinical scenarios, and classic diagnostic image identification.',
+        highlights: [
+          { subId: 8, label: 'PSM: fIPV Schedule (6w, 14w, 9m), RBSK 4 Ds & BMW Yellow Bag' },
+          { subId: 10, label: 'Ophthalmology: Acute Angle-Closure Glaucoma & Lime Injury' },
+          { subId: 11, label: 'Medicine: Myasthenia Gravis (Anti-MuSK) & CSF Meningitis' },
+          { subId: 6, label: 'Microbiology: Mucormycosis in DKA & Dengue ADE' }
+        ]
+      },
+      {
+        id: 'FMGE',
+        file: 'FMGE-Chapterwise_compressed2.pdf',
+        title: 'MEDINK FMGE Chapterwise — Part 2',
+        edition: 'Core Clinical & Allied Subjects • 300 Qs',
+        color: 'indigo',
+        scope: 'Covers Ch 12 Surgery, Ch 13 Pediatrics, Ch 14 Orthopedics, Ch 15 OBG, Ch 16 Dermatology, Ch 17 Anaesthesia, Ch 18 Radiology, Ch 19 Psychiatry.',
+        chapters: 'Focused on emergency management, surgical signs, pediatric milestones, OBG protocols, and named radiology signs.',
+        highlights: [
+          { subId: 14, label: 'Orthopedics: Scaphoid Thumb Spica, SCFE & Hip Dislocation' },
+          { subId: 16, label: 'Dermatology: Segmental Vitiligo, Pityriasis Rosea & HSV-2' },
+          { subId: 18, label: 'Radiology: Honda/H-Sign, Eye of the Tiger & Banana Sign' },
+          { subId: 13, label: 'Pediatrics: SCID Live Vaccine Contraindication & Caput vs Cephalhematoma' }
+        ]
+      }
+    ];
+
+    // Helper to build structured topic items concisely
+    // Format: t(title, sourcesArray, repeatedBool)
+    const t = (title, sources = ['NEET PG', 'INI-CET', 'FMGE'], repeated = false) => ({ title, sources, repeated });
+
+    // =========================================================================
+    // 2. COMPLETE 19-SUBJECT SYLLABUS DATA
+    // =========================================================================
+    const SYLLABUS_DATA = [
+      // ---------------- PRE-CLINICAL (3) ----------------
+      {
+        id: 1, name: "Anatomy", phase: "Pre-Clinical", icon: "🦴",
+        meta: "INICET pp. 5–42 • FMGE Pt.1 • NEET PG ~17 Qs",
+        modules: [
+          {
+            title: "General Anatomy & Osteology",
+            topics: [
+              t("Pressure epiphysis (Head of humerus) & Epiphysis-diaphysis joint (primary cartilaginous / synchondrosis)", ["INI-CET", "FMGE"], false),
+              t("Types of cartilage, Pelvis types (Gynecoid, Android, Anthropoid, Platypelloid) & vertebral landmarks", ["NEET PG", "FMGE"], false)
+            ]
+          },
+          {
+            title: "Upper & Lower Limb",
+            topics: [
+              t("Ulnar nerve supply (dorsal interossei, abductor digiti minimi, 4th lumbrical)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Midpalmar space infections (middle & ring fingers) & Anatomical snuffbox contents", ["FMGE", "NEET PG"], false),
+              t("Overhead arm abduction (Deltoid, Serratus anterior, Trapezius; NOT Pectoralis major) & Axillary nerve injury", ["INI-CET", "FMGE"], false),
+              t("Common peroneal nerve (foot dorsiflexion/foot drop) & Brachial artery injury in humerus fractures", ["FMGE", "NEET PG"], false),
+              t("Gluteus medius & minimus (Trendelenburg sign / Superior gluteal nerve)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Thorax & Abdomen",
+            topics: [
+              t("Cardiac anatomy (LA receives pulmonary veins, Pulmonary trunk anterior to ascending aorta, RV hypertrophy in PS)", ["INI-CET", "NEET PG"], false),
+              t("Couinaud liver segments (Left hemihepatectomy = Segments 2, 3, 4; Right = 5, 6, 7, 8)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Portosystemic anastomosis / Esophageal varices (Left gastric vein) & Calot's / Hepatocystic triangle", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Pelvic diaphragm (Pubococcygeus, Iliococcygeus), Pouch of Douglas & Seminal vesicles/Ureter/Prostate relations", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Head, Neck & Neuroanatomy",
+            topics: [
+              t("Deep cervical fasciae (Buccopharyngeal, Prevertebral, Pharyngobasilar, Alar) & Neck lymph node levels (Ia–IV)", ["FMGE", "NEET PG"], false),
+              t("Jugular foramen syndrome (CN IX, X, XI) & Cranial nerves / skull foramina", ["INI-CET", "NEET PG"], true),
+              t("Pharyngeal arch 1 anomalies (Treacher Collins: mandible/zygoma hypoplasia) & Inferior thyroid artery", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Dural venous sinuses (Vein of Galen → Straight sinus), Dural referred pain & Limbic system (Amygdala, Hippocampus)", ["INI-CET", "NEET PG"], false),
+              t("Internal capsule, Brainstem cross-sections, Broca's/Wernicke's areas & Vertebral artery 3rd segment", ["NEET PG", "INI-CET"], false)
+            ]
+          },
+          {
+            title: "Embryology & Histology",
+            topics: [
+              t("Monozygotic twinning timing (Day 9–12 = Monochorionic Monoamniotic; >13d = Conjoined)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Neural tube defects, Müllerian/Paramesonephric duct fusion defects & Aortic arch derivatives", ["FMGE", "NEET PG"], false),
+              t("Ciliated epithelium vs Stereocilia (Epididymis vs Oviduct/Bronchi/Ependyma) & Lymphoid organ histology", ["INI-CET", "NEET PG"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Left hemihepatectomy removes Couinaud segments 2, 3 & 4 (Right removes 5, 6, 7 & 8).",
+          "Zygote splitting at days 9–12 produces Monochorionic Monoamniotic twins; >13 days = Conjoined.",
+          "Ulnar nerve supplies all interossei, hypothenar muscles, and 3rd & 4th lumbricals."
+        ]
+      },
+      {
+        id: 2, name: "Physiology", phase: "Pre-Clinical", icon: "💓",
+        meta: "INICET pp. 43–79 • FMGE Pt.1 • NEET PG ~17 Qs",
+        modules: [
+          {
+            title: "General & Nerve-Muscle Physiology",
+            topics: [
+              t("Body fluid compartments in infants (higher TBW & ECF > ICF → severe dehydration)", ["INI-CET", "NEET PG"], false),
+              t("Sarcomere mechanics during contraction (I-band & H-zone shorten, A-band constant) & Length-tension curve", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Nerve fiber classification (A-alpha = proprioception) & Feed-forward vs feedback mechanisms", ["INI-CET", "NEET PG"], false)
+            ]
+          },
+          {
+            title: "Hematology & Immunology",
+            topics: [
+              t("Bombay (Oh) blood group transfusion (only Oh/Bombay blood) & Serum immunoglobulins (IgG highest)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Plasma carrier proteins (Thyroxine-Prealbumin/TBG, Fatty acids-Albumin, Hb-Haptoglobin, Heme-Hemopexin)", ["INI-CET", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Cardiovascular Physiology",
+            topics: [
+              t("Cardiac muscle action potential (long refractory period → no tetany) & Stroke Volume (SV = EDV − ESV)", ["NEET PG", "FMGE"], false),
+              t("JVP waveforms (Prominent V = TR; Absent A = AF; Cannon A = CHB) & Heart sounds (S1 = isovolumetric contraction)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Baroreceptor reflex (NE ↑BP → reflex bradycardia via vagal M2) & Bezold-Jarisch reflex (bradycardia, hypotension, apnea)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Respiratory Physiology",
+            topics: [
+              t("Spirometry & Flow-Volume loops (Fixed vs Variable intra/extrathoracic obstruction, ↓FEV1/FVC in COPD/Asthma)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("High-altitude physiology (↓PaO2 → hyperventilation, ↑RBC/Hb), Peripheral chemoreceptors & A-a O2 gradient", ["INI-CET", "NEET PG"], false),
+              t("Lung hilar structures anterior-to-posterior (Pulmonary Vein → Artery → Primary Bronchus)", ["INI-CET", "FMGE"], false)
+            ]
+          },
+          {
+            title: "Renal, Acid-Base, Endocrine & CNS",
+            topics: [
+              t("Nephron osmolality: Early DCT = diluting segment (lowest osmolality even with ADH)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("GFR Starling forces (↑Glomerular oncotic or ↑Bowman's hydrostatic ↓GFR; ↑RPF ↑GFR) & PCT reabsorption", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("TAL divalent ion paracellular reabsorption (lumen-positive potential) & Erythropoietin sites (Kidney > Liver)", ["INI-CET", "NEET PG"], false),
+              t("Adrenal cortex zones, Sodium-iodide symporter (NOT Pituitary), Inhibin (↓FSH) & Fetal growth hormones (Insulin > Thyroid)", ["INI-CET", "FMGE"], false),
+              t("UMN vs LMN lesion signs (↑DTR, spasticity in UMN) & Thermoregulation/Fever (Preoptic anterior hypothalamus)", ["INI-CET", "NEET PG"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Early DCT (diluting segment) always has the lowest tubular fluid osmolality, even in presence of ADH.",
+          "Bezold-Jarisch triad: Bradycardia + Hypotension + Apnea.",
+          "Cardiac muscle cannot be tetanized due to its long absolute refractory period."
+        ]
+      },
+      {
+        id: 3, name: "Biochemistry", phase: "Pre-Clinical", icon: "🧬",
+        meta: "INICET pp. 80–110 • FMGE Pt.1 • NEET PG ~16 Qs",
+        modules: [
+          {
+            title: "Enzymes & Bioenergetics",
+            topics: [
+              t("Michaelis-Menten kinetics (Km independent of enzyme conc) & Organophosphates (irreversible AChE inhibition)", ["INI-CET", "NEET PG"], false),
+              t("Cytochrome oxidase inhibitors (Cyanide, CO, H2S; NOT Methane)", ["FMGE", "NEET PG"], false)
+            ]
+          },
+          {
+            title: "Carbohydrate Metabolism & GSDs",
+            topics: [
+              t("Glycogen Storage Diseases (Von Gierke = G6Pase; Pompe = acid maltase; Cori = debranching; McArdle = muscle phosphorylase)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Essential pentosuria (L-Xylulose) & Polyol pathway (Sorbitol → diabetic cataract; Galactitol → galactosemia)", ["FMGE", "NEET PG"], false),
+              t("GLUT4 insulin-dependent uptake (skeletal muscle/adipose) & Alcohol-induced hypoglycemia (↑NADH/NAD+ inhibits gluconeogenesis)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Lipid & Ketone Metabolism",
+            topics: [
+              t("Ketogenesis vs Ketolysis (Liver lacks Thiophorase/SCOT) & Rothera's test for ketone bodies", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("ApoB RNA editing (ApoB-100 liver vs ApoB-48 intestine) & High VLDL/Chylomicrons (eruptive xanthomas)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Essential fatty acids (Linoleic), HMP shunt NADPH for FA synthesis & Hormone-sensitive lipase", ["NEET PG", "INI-CET"], false)
+            ]
+          },
+          {
+            title: "Proteins, Amino Acids, Vitamins & Molecular Biology",
+            topics: [
+              t("Histidine (blood buffer), Arginine (NO synthesis), Alkaptonuria (Homogentisate oxidase) & Hartnup disease", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Vitamin C (Prolyl & Lysyl hydroxylase → collagen/scurvy) & Lead poisoning (ALA dehydratase, Ferrochelatase)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Vitamin B12 vs Folate (Methyl-THF trap; ↑MMA only in B12; FIGLU test in folate) & B1/B2 RBC enzyme markers", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("DNA methylation (silencing/chromatin, NOT splicing), Aneuploidy (FISH/Cytogenetics), ANP (cGMP) & Methanol (Formic acid)", ["INI-CET", "NEET PG"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Liver makes ketones but cannot use them because it lacks Thiophorase (SCOT).",
+          "Both B12 and Folate deficiency raise Homocysteine, but ONLY B12 deficiency raises Methylmalonic Acid (MMA).",
+          "Histidine (imidazole ring, pKa ~6.0) is the chief blood buffer amino acid."
+        ]
+      },
+
+      // ---------------- PARA-CLINICAL (5) ----------------
+      {
+        id: 4, name: "Pathology", phase: "Para-Clinical", icon: "🔬",
+        meta: "INICET pp. 111–175 • FMGE Pt.1 • NEET PG ~25 Qs",
+        modules: [
+          {
+            title: "Cell Injury, Inflammation & Healing",
+            topics: [
+              t("Irreversible cell injury (amorphous mitochondrial densities), Apoptotic bodies & Liquefactive necrosis (CNS)", ["FMGE", "NEET PG"], false),
+              t("TTC staining in MI (detectable by 3 hours) & Earliest MI biomarker (IMA/Myoglobin vs Troponin)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Wound healing sequence (Hemostasis → Inflammation → Proliferation → Remodeling; Neutrophils first)", ["FMGE", "NEET PG"], true),
+              t("Granulomatous inflammation: IFN-γ, Sarcoidosis (asteroid bodies), TB (caseous) & RHD (Aschoff bodies)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Hematology, Coagulation & Lab Medicine",
+            topics: [
+              t("Extrinsic pathway (Factor VII), vWF binds GP Ib, TTP pentad & Gestational thrombocytopenia", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Multiple myeloma (CRAB, >10% plasma cells, lytic lesions), CML (BCR-ABL FISH), Burkitt t(8;14) & ALCL t(2;5)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Vacutainer color codes (Blue = 3.2% Na-Citrate coag; Gray = NaF glucose; Lavender = EDTA)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Immunity & Genetics",
+            topics: [
+              t("Hypersensitivity (Type I IgE; Type III = Type 2 lepra reaction/ENL), HLA-B27 (Reiter/AS) & Transplant rejection (Intestine #1)", ["FMGE", "NEET PG"], false),
+              t("Pedigree charts, Trisomy 13/18/21, Huntington (CAG repeats) & Wilson disease (ATP7B on Chr 13)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Neoplasia, Tumor Markers & Systemic Pathology",
+            topics: [
+              t("MEN 1 vs 2A vs 2B (NO parathyroid hyperplasia in MEN 2B), GIST (c-KIT/DOG1/SDH) & Neuroendocrine INSM1", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Tumor markers (AFP = Yolk sac/Hepatoblastoma, β-hCG = Choriocarcinoma, LDH = Dysgerminoma, CA-125, Calcitonin)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Diabetic nephropathy (Armanni-Ebstein least common; Kimmelstiel-Wilson), RPGN (Pauci-immune crescents)", ["INI-CET", "NEET PG"], false),
+              t("Hepatitis B (ground-glass hepatocytes), Hepatitis C (Cryoglobulinemia), Warthin tumor & Pulmonary hamartoma (popcorn)", ["FMGE", "NEET PG"], false),
+              t("Thyroid carcinomas, Meningioma (psammoma bodies), GBM (#1 primary adult malignant brain tumor) & GI TB (ileocecal)", ["INI-CET", "FMGE"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "MEN 2B = MTC + Pheochromocytoma + Mucosal neuromas + Marfanoid habitus (NO Parathyroid hyperplasia!).",
+          "INSM1 is the newer high-yield intranuclear immunohistochemical marker for Neuroendocrine Tumors.",
+          "Blue top vacutainer (3.2% Sodium Citrate) = Coagulation profile; Gray top (NaF) = Blood glucose."
+        ]
+      },
+      {
+        id: 5, name: "Pharmacology", phase: "Para-Clinical", icon: "💊",
+        meta: "INICET pp. 176–220 • FMGE Pt.1 • NEET PG ~20 Qs",
+        modules: [
+          {
+            title: "General Pharmacology & PK/PD",
+            topics: [
+              t("Loading dose (depends on Vd), Maintenance dose (Clearance), First-order kinetics & Therapeutic Index (LD50/ED50)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("CYP450 interactions: Rifampicin (potent inducer → OCP/Nevirapine failure) & Erythromycin → Carbamazepine toxicity", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Autonomic Nervous System & OAB",
+            topics: [
+              t("Catecholamine BP/HR graphs, Dale's vasomotor reversal, Prazosin (1st-dose hypotension) & Clonidine rebound HTN", ["INI-CET", "NEET PG"], true),
+              t("Myasthenia gravis TOC (Pyridostigmine) & Overactive Bladder (Mirabegron β3 agonist preferred in elderly/dementia)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Cardiovascular & Renal Pharmacology",
+            topics: [
+              t("Diuretics & Nephron Sites (CAI=PCT, Loop=TAL, Thiazides=early DCT [Metolazone works GFR<30], MRA=CD)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("RAAS blockers (Aliskiren, ACEi, ARBs), HFrEF mortality drugs (BB, ACEi/ARNI, MRA, SGLT2i) & Alteplase (tPA)", ["INI-CET", "FMGE"], false),
+              t("Anticoagulant antidotes (Idarucizumab → Dabigatran; Andexanet alfa → Factor Xa inhibitors) & Niacin/Bempedoic acid", ["INI-CET", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Antimicrobials, ATT, HIV & CNS/Endocrine",
+            topics: [
+              t("First-line ATT: Ethambutol (optic neuritis, longest lag), Rifampicin (CYP inducer), INH (B6), Pyrazinamide (gout)", ["INI-CET", "FMGE", "NEET PG", "NEET PG 2026"], true),
+              t("MDR/XDR-TB BPaL: Bedaquiline (ATP synthase C-subunit inhibitor → QT prolongation), Pretomanid, Linezolid", ["INI-CET", "FMGE", "NEET PG", "NEET PG 2026"], true),
+              t("HIV-TB co-treatment (Rifabutin/Dolutegravir, IRIS), Maraviroc (CCR5), C. diff (Fidaxomicin/Vanco) & Epilepsy antibiotics (Macrolides safest)", ["INI-CET", "NEET PG"], false),
+              t("Antidepressants (Trazodone priapism, MAOI cheese reaction), Absence (Ethosuximide), Alcohol/Smoking (Acamprosate/Varenicline)", ["INI-CET", "FMGE"], false),
+              t("Diabetes (SGLT2i in HF/CKD, Linagliptin in CKD, Pioglitazone CI in HF) & Nivolumab (PD-1 in Hodgkin)", ["FMGE", "NEET PG"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Bedaquiline inhibits mycobacterial ATP synthase C-subunit and causes QT prolongation; Ethambutol causes dose-dependent red-green optic neuritis.",
+          "Metolazone is the thiazide-like diuretic that remains effective even when GFR < 30 mL/min.",
+          "Loading Dose = Vd × Target Conc; Maintenance Dose = Clearance × Target Conc."
+        ]
+      },
+      {
+        id: 6, name: "Microbiology", phase: "Para-Clinical", icon: "🦠",
+        meta: "INICET Ch 07 pp. 250–299 • FMGE Ch 06 Pt.1 • NEET PG ~20 Qs",
+        modules: [
+          {
+            title: "General Microbiology, Media & Immunology",
+            topics: [
+              t("Special stains: Albert's (Diphtheria), ZN (Mycobacteria), India ink (Cryptococcus), Dark-field (Syphilis), Tzanck (HSV/VZV)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Culture media: LJ (TB), Wilson & Blair (Salmonella), BCYE (Legionella), Castaneda (Brucella), SDA (Fungi)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Cytokines (IL-5 eosinophils, IL-6 acute phase, IL-8 chemotaxis), Alternative complement (C3) & Sterilization", ["INI-CET", "NEET PG"], false)
+            ]
+          },
+          {
+            title: "Bacteriology",
+            topics: [
+              t("Cholera (Vibrio cholerae activates CFTR Chloride Cl− channel → secretory watery diarrhea)", ["NEET PG 2026", "INI-CET", "FMGE", "NEET PG"], true),
+              t("Prosthetic valve IE (Staph epidermidis), Bull neck (Diphtheria), Gas gangrene (C. perfringens) & Meningococcemia", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Legionella (smoker, hyponatremia, diarrhea, negative Gram stain) & Scrub typhus (Orientia tsutsugamushi via Mite, eschar)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Genital ulcers: Chancroid (H. ducreyi painful + tender bubo) vs Syphilis (painless) vs LGV vs Donovanosis", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Virology, Mycology & Parasitology",
+            topics: [
+              t("Dengue reinfection (Antibody-Dependent Enhancement → severe disease), HBV subunit vaccine & Reassortment (Influenza/Rota)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Aspergillus (45° acute-angle septate hyphae) vs Mucor/Rhizopus (90° broad aseptate hyphae in DKA)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Cryptococcus neoformans (India ink halo in HIV meningitis), Tinea incognito & Rhinosporidiosis", ["INI-CET", "FMGE"], true),
+              t("Skin-penetrating parasites (Schistosoma mansoni, Hookworm, Strongyloides), P. falciparum (IV Artesunate) & Trichomonas", ["FMGE", "NEET PG"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Cholera toxin permanently activates Gs → ↑cAMP → opens CFTR Chloride (Cl⁻) channels causing massive watery diarrhea.",
+          "Aspergillus = Septate acute-angle (45°) branching; Mucor = Aseptate broad right-angle (90°) branching in DKA.",
+          "Trombiculid mite (chigger) transmits Orientia tsutsugamushi (Scrub typhus) with classic eschar."
+        ]
+      },
+      {
+        id: 7, name: "Forensic Medicine & Toxicology", phase: "Para-Clinical", icon: "⚖️",
+        meta: "INICET Ch 06 pp. 221–249 • FMGE Ch 10 Pt.1 • NEET PG ~10 Qs",
+        modules: [
+          {
+            title: "Legal Procedures & Medical Ethics",
+            topics: [
+              t("Inquests: Dowry death <7 yrs (Executive Magistrate) vs Police custodial death (Judicial Magistrate)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Court summons priority (Criminal murder case > Civil / expert opinion) & Grievous hurt under BNS", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("MTP Act (2 doctors for 20–24 wks; register maintenance), WMA Declarations (Oslo/Tokyo/Helsinki) & Dichotomy", ["INI-CET", "FMGE"], false)
+            ]
+          },
+          {
+            title: "Forensic Pathology, Thanatology & Ballistics",
+            topics: [
+              t("Fetal autopsy sequence for live birth vs stillbirth: Head → Thorax (Hydrostatic test) → Abdomen", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Postmortem timeline (Marbling 2–3d, Adipocere), Cadaveric spasm (no primary relaxation) & NaF blood preservative", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Firearm wound ranges (Contact=stellate; Close=blackening+tattooing; Intermediate=tattooing only) & Bomb blast triad", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Dental charting (Palmer's, Universal, FDI, Haderup) & Skull fractures (Linear, Depressed, Hinge, Gutter)", ["INI-CET", "FMGE"], false)
+            ]
+          },
+          {
+            title: "Sexual Jurisprudence & Toxicology",
+            topics: [
+              t("Seminal & Blood tests: Barberio (Spermine), Florence (Choline), Takayama & Teichmann tests", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Snake venom (Elapidae=Neurotoxic, Sea snake=Myotoxic, Viperidae=Hemotoxic) & First-aid (Immobilization/splint)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Barium carbonate rodenticide (severe hypokalemia + ectopics), Mercury (Mad hatter), Arsenic (Mees lines) & Body packer", ["INI-CET", "FMGE"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Fetal autopsy sequence MUST be Head → Thorax → Abdomen so the diaphragm/hydrostatic lung test isn't ruined by air artifacts.",
+          "Barberio's test detects Spermine (yellow needle-shaped crystals); Florence test detects Choline.",
+          "Police custodial death inquest → Judicial Magistrate; Dowry death (<7 yrs marriage) → Executive/Sub-divisional Magistrate."
+        ]
+      },
+      {
+        id: 8, name: "Community Medicine (PSM)", phase: "Para-Clinical", icon: "🌍",
+        meta: "INICET Ch 08 pp. 300–332 • FMGE Ch 07 Pt.1 • NEET PG ~25 Qs",
+        modules: [
+          {
+            title: "Levels of Prevention, Epidemiology & Biostatistics",
+            topics: [
+              t("Primordial (tobacco bans) vs Primary (vaccines) vs Secondary (screening/VIA 30–65y) vs Tertiary prevention", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Case Fatality Rate, Risk Ratio (<1 protective), Secular trends (NCDs), Meta-analysis (highest evidence) & Sensitivity", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("SDG 2030 MMR target (<70 / 1,00,000 live births), Ideal TFR = 2.1 & Global Hunger Index (uses U5MR, excludes IMR)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Communicable Diseases & Immunization",
+            topics: [
+              t("Japanese Encephalitis cycle: Culex tritaeniorhynchus (rice fields) + Pigs (amplifiers) + Humans/Horses (dead-end)", ["NEET PG 2026", "INI-CET", "FMGE", "NEET PG"], true),
+              t("National Immunization Schedule: fIPV 3 doses (6 wks, 14 wks, 9 months) & Td at 10 yrs", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Rabies Cat III (Wound wash + Vaccine + RIG), IDSP syndromic surveillance & Biological larval control (Gambusia)", ["FMGE", "NEET PG"], false)
+            ]
+          },
+          {
+            title: "National Health Programmes, Occupational Health & BMW",
+            topics: [
+              t("RBSK 4 Ds (0–6y biannual Anganwadi; 9–18y annual school), School Health (PHC), ANMOL (tablet) & Project Axshya (TB)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Pneumoconioses: Byssinosis (cotton), Bagassosis (sugarcane), Silicosis (sandblasting/TB), Asbestosis (mesothelioma)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Biomedical Waste: Expired tablets → Yellow bag (Incineration) & ABC inventory analysis (cost-based)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Ayushman Bharat (₹5 lakh/family/yr), Tele-MANAS (mental health), Concurrent list (Drug standards) & Triage colors", ["NEET PG 2026", "FMGE", "NEET PG"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Japanese Encephalitis: Culex tritaeniorhynchus (rice fields) + Pigs (amplifiers) + Humans/Horses (dead-end hosts).",
+          "fIPV 3 doses under NIS: 6 weeks, 14 weeks, and 9 completed months.",
+          "Expired or discarded medicines go into the YELLOW Biomedical Waste bag for incineration."
+        ]
+      },
+
+      // ---------------- CLINICAL (11) ----------------
+      {
+        id: 9, name: "ENT", phase: "Clinical", icon: "👂",
+        meta: "INICET Ch 09 pp. 333–353 • FMGE Ch 08 Pt.1 • NEET PG ~10 Qs",
+        modules: [
+          {
+            title: "Otology & Audiology",
+            topics: [
+              t("Tuning fork tests (Rinne/Weber), Newborn hearing screening (OAE first-line, BERA confirmatory) & Objective tests", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Malignant/Necrotizing otitis externa (elderly diabetic, Pseudomonas), Tympanoplasty (Wullstein I–V) & Otosclerosis", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("CSOM complications (Bezold abscess, Lateral sinus thrombosis) & Vertigo (BPPV positional vs Meniere triad)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Ramsay Hunt syndrome (VZV geniculate ganglion → ear vesicles + LMN facial palsy)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Rhinology & Paranasal Sinuses",
+            topics: [
+              t("Juvenile Nasopharyngeal Angiofibroma (JNA): Adolescent male, profuse epistaxis — NEVER biopsy!", ["NEET PG 2026", "INI-CET", "FMGE", "NEET PG"], true),
+              t("CSF rhinorrhea (Halo/Target sign; initial conservative bed rest + head elevation) & Nasopharyngeal CA (Fossa of Rosenmüller)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Mucormycosis (DKA black mass), Atrophic rhinitis, Inverted papilloma (benign locally invasive) & Rhinosporidiosis", ["INI-CET", "FMGE"], false)
+            ]
+          },
+          {
+            title: "Laryngology, Pharynx & Neck",
+            topics: [
+              t("Post-tonsillectomy referred otalgia (Glossopharyngeal nerve CN IX) & Laryngocele (trumpet player compressible swelling)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Infant stridor (Laryngomalacia #1), Vocal nodules (teachers) & Adenoid hypertrophy (Adenoidectomy + grommet)", ["FMGE", "NEET PG"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "JNA Cardinal Rule: Adolescent boy + profuse epistaxis → NEVER perform an incisional biopsy due to fatal hemorrhage risk.",
+          "Newborn hearing screening = OAE (first-line); Objective tests = OAE, BERA, Tympanometry.",
+          "Post-tonsillectomy referred ear pain travels via CN IX (Glossopharyngeal → Jacobson's tympanic nerve)."
+        ]
+      },
+      {
+        id: 10, name: "Ophthalmology", phase: "Clinical", icon: "👁️",
+        meta: "INICET Ch 10 pp. 354–381 • FMGE Ch 09 Pt.1 • NEET PG ~10 Qs",
+        modules: [
+          {
+            title: "Conjunctiva, Cornea & Trauma",
+            topics: [
+              t("Chemical/Lime (chuna) eye burn (Immediate copious Normal Saline irrigation) & Corneal graft (McCarey-Kaufman + Nylon)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Acute hemorrhagic conjunctivitis (Enterovirus 70/Coxsackie A24), Keratan sulfate & Congenital rubella triad", ["INI-CET", "FMGE"], false)
+            ]
+          },
+          {
+            title: "Lens & Glaucoma",
+            topics: [
+              t("Acute Angle-Closure Glaucoma (painful red eye, shallow AC, fixed vertically oval mid-dilated pupil, stony hard)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Goldmann applanation tonometry (IOP gold standard) & Phacolytic (deep AC) vs Phacomorphic (shallow AC) glaucoma", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Traumatic cataract (Vossius ring) & Congenital glaucoma vs Congenital NLDO", ["FMGE", "NEET PG"], false)
+            ]
+          },
+          {
+            title: "Retina, Neuro-Ophthalmology, Squint & Orbit",
+            topics: [
+              t("OCT (all retinal layers), Retinal detachment (myope flashes/floaters) & Retinoblastoma (leukocoria + calcification)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Visual field defects (Optic chiasm = bitemporal; Occipital = homonymous with macular sparing) & Optic neuritis (IV steroids)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Superior oblique (Intorsion/Depression/Abduction), CN III palsy (down & out), Amblyopia patching & Chronic DCR", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Marcus Gunn jaw-winking ptosis, Thyroid eye disease (#1 middle-age proptosis) & Wilson KF ring", ["FMGE", "NEET PG"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Fixed, mid-dilated, vertically oval pupil + stony hard eye = Acute Angle-Closure Glaucoma (vs small miotic pupil in Anterior Uveitis).",
+          "Alkali/Lime (Chuna) injury: Immediate copious irrigation with Normal Saline is the #1 sight-saving step.",
+          "OCT allows cross-sectional visualization of all 10 retinal layers."
+        ]
+      },
+      {
+        id: 11, name: "General Medicine", phase: "Clinical", icon: "🩺",
+        meta: "INICET Ch 11 pp. 382–465 • FMGE Ch 11 Pt.1 • NEET PG ~45 Qs",
+        modules: [
+          {
+            title: "Cardiology & ECG",
+            topics: [
+              t("AF (absent JVP 'a' wave), Complete Heart Block (P=75, QRS=35), MS (loud S1, MDM) & AR (water hammer pulse)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("NSTEMI (Aspirin + P2Y12i), Constrictive pericarditis (post-TB, Kussmaul), Prinzmetal angina & AHA 6th link (Recovery)", ["INI-CET", "FMGE"], false)
+            ]
+          },
+          {
+            title: "Neurology",
+            topics: [
+              t("Myasthenia Gravis (diurnal ptosis, thymoma, AChR & Anti-MuSK antibodies, Tensilon/Neostigmine)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Meningitis CSF (Bacterial: PMNs ↓glucose; Viral: Lymphs normal glucose; Cryptococcal: L-AmB + Flucytosine)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Wallenberg lateral medullary syndrome (PICA), GBS (ascending areflexia), Migraine vs Cluster & Familial ALS (SOD1)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Pseudotumor cerebri (OCP, papilledema), ABCD2 stroke score & Wernicke (Thiamine first in alcoholics)", ["FMGE", "NEET PG"], false)
+            ]
+          },
+          {
+            title: "Pulmonology, Critical Care & Nephrology",
+            topics: [
+              t("Tension pneumothorax (wide-bore needle 2nd ICS), Kartagener syndrome (situs inversus, sinusitis, bronchiectasis)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Refractory Hypokalemia (check & replace Magnesium!) & ABG interpretation (Vomiting = Metabolic alkalosis; DKA = HAGMA)", ["NEET PG 2026", "INI-CET", "FMGE", "NEET PG"], true),
+              t("Light's criteria, Obesity Hypoventilation (BMI>40, PaCO2>45), GPA/Wegener's (saddle nose) & Liddle vs Bartter", ["INI-CET", "FMGE"], false)
+            ]
+          },
+          {
+            title: "Endocrinology, GI, Hematology & Toxicology",
+            topics: [
+              t("Conn's syndrome, Pheochromocytoma (24-hr urinary metanephrines) & Adrenal crisis (abrupt steroid stop → IV Hydrocortisone)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Hashimoto's (Anti-TPO), I-131 hypothyroidism, Prolactinoma (Bromocriptine), Central DI & Hypercalcemia (#1 Malignancy)", ["FMGE", "NEET PG"], false),
+              t("ERCP #1 complication (Pancreatitis), Celiac (Anti-tTG IgA), UC (Truelove & Witts, HLA-B27 uveitis) & Sickle cell (Hydroxyurea)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Bupivacaine LAST (20% Intralipid infusion), Hemophilia (normal PT, ↑aPTT), IDA (↑RDW/TIBC, ↓Ferritin) & Scrub typhus (Doxycycline)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          }
+        ],
+        pearls: [
+          "Hypokalemia refractory to IV KCl? Always suspect and correct coexisting Hypomagnesemia!",
+          "Abrupt steroid withdrawal in a chronic RA patient → Adrenal crisis (Hypotension + Hypoglycemia + Hyperkalemia) → Immediate IV Hydrocortisone.",
+          "Local Anesthetic Systemic Toxicity (Bupivacaine arrhythmias/hypotension): First-line antidote is 20% Intralipid emulsion."
+        ]
+      },
+      {
+        id: 12, name: "General Surgery", phase: "Clinical", icon: "🔪",
+        meta: "INICET Ch 12 pp. 466–525 • FMGE Pt.2 • NEET PG ~45 Qs",
+        modules: [
+          {
+            title: "Trauma, Burns, Shock & Critical Care",
+            topics: [
+              t("Extradural hematoma (lucid interval, biconvex CT → immediate craniotomy) & Mount Fuji sign (tension pneumocephalus)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("ATLS Primary Survey, Rule of 9s BSA, qSOFA (BP, RR, Mental status; NOT HR) & Day-care surgery (24h adult attendant)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Compartment syndrome (pain on passive stretch earliest) & Negative Pressure Wound Therapy (NPWT/VAC)", ["INI-CET", "NEET PG"], false)
+            ]
+          },
+          {
+            title: "Breast, Thyroid & Endocrine Surgery",
+            topics: [
+              t("Breast CA Stage T4b (ulceration, peau d'orange, satellite nodules; T4d = inflammatory) & Intraductal papilloma (bloody discharge)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Thyroid surgery nerve injuries (RLN in Beahr's triangle/Tubercle of Zuckerkandl) & Thyroglossal duct cyst (tongue protrusion)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Lactational breast abscess (aspirations + antibiotics) & Parotid surgery (Marginal mandibular nerve)", ["FMGE", "NEET PG"], false)
+            ]
+          },
+          {
+            title: "GI, Hepatobiliary, Hernia & Urology/Vascular",
+            topics: [
+              t("Acute appendicitis (Alvarado score, McBurney gridiron incision; immediate appendicectomy in pregnancy)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Most common hernia in females (Indirect inguinal overall; femoral more common in females than males) & EHS M3 (umbilical)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Bile duct injury classifications (Strasberg, Bismuth, Hannover), Gallbladder CA T1b (extended chole) & Double duct sign", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Renal stones (#1 CaOx; alkaline pH 8 = Struvite; Hypercitraturia is PROTECTIVE) & Seminoma (PLAP, OCT3/4, NANOG)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("ABPI (<0.3–0.5 imminent gangrene), Varicose veins CEAP (C4 = eczema/lipodermatosclerosis) & Z-plasty", ["INI-CET", "FMGE"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Most common hernia in females is STILL Indirect Inguinal Hernia (though Femoral hernia occurs more commonly in females than males).",
+          "Hypercitraturia prevents stones (citrate chelates calcium); Hypocitraturia causes stones.",
+          "Day-care surgery under GA strictly requires a responsible adult attendant at home for 24 hours."
+        ]
+      },
+      {
+        id: 13, name: "Pediatrics", phase: "Clinical", icon: "👶",
+        meta: "INICET Ch 13 pp. 526–563 • FMGE Pt.2 • NEET PG ~10 Qs",
+        modules: [
+          {
+            title: "Neonatology & Resuscitation",
+            topics: [
+              t("Term newborn resuscitation initial O2 = 21% (room air) & Breastfeeding initiation (<1 hr)", ["NEET PG 2026", "INI-CET", "FMGE", "NEET PG"], true),
+              t("Caput succedaneum (crosses sutures) vs Cephalhematoma (bounded by sutures) & TEF (frothy secretions + coiled NG)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Neonatal respiratory distress (RDS/HMD, TTN, MAS) & Kangaroo Mother Care (KMC)", ["FMGE", "NEET PG"], false)
+            ]
+          },
+          {
+            title: "Growth, Development & Malnutrition",
+            topics: [
+              t("Severe Acute Malnutrition (SAM): Shakir tape MUAC <11.5 cm RED zone + bilateral pedal edema; Shock fluid (RL + 5% Dextrose)", ["NEET PG 2026", "INI-CET", "FMGE", "NEET PG"], true),
+              t("Half of adult height (~2 years), Anterior fontanelle closure (12–18m), Mid-parental height & 9-month milestones", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Pediatric Emergencies, Immunology & Genetics",
+            topics: [
+              t("SCID: Live vaccines (MMR, BCG, OPV) strictly contraindicated; Bruton agammaglobulinemia (absent B cells)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Acute asthma management (O2 + 3× Salbutamol neb + oral steroids) & Febrile seizure recurrence risk factors", ["INI-CET", "NEET PG"], true),
+              t("Turner syndrome (45,XO: webbed neck, short 4th metacarpal; NOT prominent occiput), DiGeorge (3rd/4th pouch) & ITP", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          }
+        ],
+        pearls: [
+          "MUAC < 11.5 cm (Red zone on Shakir tape) OR bilateral pitting pedal edema = Severe Acute Malnutrition (SAM).",
+          "Start neonatal resuscitation in term newborns with 21% O2 (room air), NOT 100% O2.",
+          "Live vaccines (MMR, BCG, OPV, Rotavirus) are strictly contraindicated in SCID."
+        ]
+      },
+      {
+        id: 14, name: "Orthopedics", phase: "Clinical", icon: "🦿",
+        meta: "INICET Ch 14 pp. 564–586 • FMGE Pt.2 • NEET PG ~5–8 Qs",
+        modules: [
+          {
+            title: "Trauma, Fractures & Dislocations",
+            topics: [
+              t("Scaphoid fracture (FOOSH + snuffbox tenderness → Thumb spica cast & repeat X-ray in 10–14 days)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Supracondylar humerus fracture (3-bony point relationship MAINTAINED vs Elbow dislocation)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Anterior shoulder dislocation (Bankart antero-inferior labrum, Hill-Sachs, Axillary nerve) & Hawkins (Talus)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Hip dislocation (locked rotation; reduce <6 hrs to prevent AVN), Gustilo-Anderson IIIa & Bohler-Braun splint", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Pediatric Orthopedics, Spine & Bone Tumors",
+            topics: [
+              t("SCFE (obese adolescent, 'ice cream falling off cone'), Perthes (4–8y), DDH & Scoliosis (Cobb angle)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Spinal TB / Pott's spine (WHO workup = CBNAAT) & RA cervical spine (Atlantoaxial subluxation)", ["INI-CET", "NEET PG"], true),
+              t("Bone tumors: Osteosarcoma (wide excision + sunburst), GCT (curettage), Osteoid osteoma (RFA) & Teriparatide risk", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("De Quervain tenosynovitis (APL & EPB), Housemaid's knee (prepatellar) & Knee ligament tests (ACL/PCL/MCL/LCL)", ["FMGE", "NEET PG"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Anatomical snuffbox tenderness after FOOSH with normal initial X-ray → Immobilize in Thumb Spica Cast and repeat X-ray in 10–14 days.",
+          "Three-bony point relationship of the elbow is MAINTAINED in supracondylar fracture and DISTURBED in posterior elbow dislocation.",
+          "Total loss of hip rotation differentiates Hip Dislocation from isolated hip fracture."
+        ]
+      },
+      {
+        id: 15, name: "Obstetrics & Gynecology", phase: "Clinical", icon: "🤰",
+        meta: "INICET Ch 15 pp. 587–645 • FMGE Pt.2 • NEET PG ~30 Qs",
+        modules: [
+          {
+            title: "Obstetrics — Antenatal, Labor & Emergencies",
+            topics: [
+              t("1st-trimester dating Gold Standard (CRL 7–13 wks), Repeat β-hCG (48 hrs) & Primigravida dilation (≥0.5 cm/hr)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("PPH drugs (Oxytocin, Misoprostol, Methyl PGF2α/Carboprost; NOT Dinoprostone/PGE2!) & #1 direct cause of MMR", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Pre-eclampsia screening (Urine dipstick), Bishop score, Abruptio placentae (tense tender uterus) & Red degeneration of fibroid", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Quadruple test markers, Double bleb sign & Lactation nutrient increased most (Vitamin A & Calcium)", ["FMGE", "NEET PG"], false)
+            ]
+          },
+          {
+            title: "Gynecology — Oncology, Endocrinology & Infections",
+            topics: [
+              t("Cervical CA high-risk HPV (16 & 18), Pap smear sequence (Retractor → sample → smear → fix) & VIA (30–65 yrs)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("PCOS Rotterdam criteria, Puberty menorrhagia (#1 Anovulation) & Intermenstrual bleeding IOC (TVS)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Trichomoniasis (frothy discharge, strawberry cervix → Metronidazole) & NACO STI Color-Coded Kits (1–5)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Ovarian tumor markers (AFP/LDH/β-hCG/CA-125), SRY gene (Yp) & Karyotype syndromes (Turner/Klinefelter)", ["FMGE", "NEET PG"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Dinoprostone (PGE2) is for cervical ripening/induction, NOT for PPH management (use Oxytocin, Carboprost/PGF2α, Misoprostol, Ergometrine).",
+          "First-trimester dating Gold Standard = Crown-Rump Length (CRL); 2nd trimester = BPD/HC.",
+          "Most common cause of puberty menorrhagia = Anovulatory cycles."
+        ]
+      },
+      {
+        id: 16, name: "Dermatology", phase: "Clinical", icon: "🧴",
+        meta: "INICET Ch 16 pp. 646–671 • FMGE Pt.2 • NEET PG ~5–6 Qs",
+        modules: [
+          {
+            title: "Skin Anatomy, Papulosquamous & Pigmentary",
+            topics: [
+              t("Apocrine sweat glands (Axilla, areola, anogenital; NOT palms/soles) & Blaschko vs Langer lines", ["INI-CET", "NEET PG"], true),
+              t("Pityriasis rosea (Herald patch, collarette scales, Christmas tree), Lichen planus (Wickham) & Psoriasis (Auspitz)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Segmental vitiligo (becomes stable and non-progressive early) vs Focal/Acrofacial/Piebaldism", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Infections, Autoimmune, Hair & Tumors",
+            topics: [
+              t("Neonatal HSV-2 (Tzanck multinucleated giant cells), Infant scabies (Permethrin 5%), Tinea incognito & Molluscum (HP bodies)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Juvenile Dermatomyositis (Gottron's papules, heliotrope eyelid rash), Non-scarring alopecias (Telogen effluvium) & BCC on nose", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Bedside tests: Tinea (KOH), Leprosy (Slit skin smear), Lupus vulgaris (Biopsy), Allergic dermatitis (Patch test)", ["INI-CET", "FMGE"], true)
+            ]
+          }
+        ],
+        pearls: [
+          "Segmental vitiligo has early onset, unilateral dermatomal distribution, and stabilizes rapidly (non-progressive).",
+          "Collarette of scales + Christmas tree distribution on back = Pityriasis Rosea (HHV-6/7).",
+          "Apocrine glands reside in the axilla, areola, and anogenital region (palms & soles have eccrine glands only)."
+        ]
+      },
+      {
+        id: 17, name: "Anaesthesia", phase: "Clinical", icon: "💨",
+        meta: "INICET Ch 17 pp. 672–685 • FMGE Pt.2 • NEET PG ~3–5 Qs",
+        modules: [
+          {
+            title: "Monitoring, Critical Care & Reflexes",
+            topics: [
+              t("BIS depth of anesthesia (target 40–60), Capnography (ETCO2), High-quality CPR (100–120/min, 5–6 cm) & ASA grading", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Oculocardiac reflex in squint surgery (FIRST tell surgeon to STOP traction, then Atropine) & BiPAP contraindications", ["INI-CET", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "IV, Inhalational, Neuromuscular & Local Anesthetics",
+            topics: [
+              t("Sugammadex for rapid Rocuronium reversal in 'can't intubate, can't ventilate' emergencies", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Ketamine (NMDA antagonist, emergence delirium), Propofol (injection pain, day-care) & Sevoflurane (pediatric induction)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Local Anesthetics: Cocaine (ONLY vasoconstrictor ↑BP), Bupivacaine (LAST → 20% Intralipid), Bier block (Lidocaine) & PDPH (12–72h)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          }
+        ],
+        pearls: [
+          "Cannot intubate after Rocuronium? Give Sugammadex immediately for rapid full reversal.",
+          "Sudden severe bradycardia/hypotension during squint surgery = Oculocardiac reflex → FIRST tell the surgeon to STOP eye muscle traction!",
+          "Lidocaine is the safe agent for IVRA (Bier block); Bupivacaine is strictly contraindicated due to fatal cardiotoxicity."
+        ]
+      },
+      {
+        id: 18, name: "Radiology", phase: "Clinical", icon: "🩻",
+        meta: "INICET Ch 18 pp. 686–720 • FMGE Pt.2 • NEET PG ~5–10 Qs",
+        modules: [
+          {
+            title: "Radiation Safety, Neuro & Head/Neck",
+            topics: [
+              t("CT contraindicated in pregnancy (MRI/USG safe) & Subclavian central line #1 complication (Pneumothorax)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("EDH (biconvex) vs SDH (crescent), Craniopharyngioma (suprasellar calcified), Eye of the Tiger (PKAN) & Banana sign (Spina bifida)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Chest, MSK, Abdomen & Nuclear Medicine",
+            topics: [
+              t("Parathyroid adenoma IOC: Tc-99m Sestamibi scan / SPECT (asked 3+ times!)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Ureteric stone/colic IOC: NCCT KUB; Ahaustral 'lead pipe' colon (UC); Renal Angiomyolipoma (fat density)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Honda / H-sign on STIR MRI (Sacral insufficiency fracture), Osteosarcoma (Sunburst + Codman) & Tree-in-bud HRCT (TB)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("LCH punched-out skull (Vinblastine), Hirschsprung (Rectal biopsy), PUV (MCU), Choledochal cyst (MRCP) & eFAST", ["INI-CET", "FMGE"], false)
+            ]
+          }
+        ],
+        pearls: [
+          "Tc-99m Sestamibi scan is one of the highest-yield repeated Radiology/Medicine PYQs for pre-op Parathyroid Adenoma localization.",
+          "Honda / H-sign on STIR MRI/Bone scan = Sacral insufficiency fracture.",
+          "Eye of the Tiger sign on T2 MRI globus pallidus = PKAN (Hallervorden-Spatz)."
+        ]
+      },
+      {
+        id: 19, name: "Psychiatry", phase: "Clinical", icon: "🧠",
+        meta: "INICET Ch 19 pp. 721–741 • FMGE Pt.2 • NEET PG ~5–6 Qs",
+        modules: [
+          {
+            title: "Psychopathology, MSE & Psychotic/Mood Disorders",
+            topics: [
+              t("Capgras syndrome (imposter delusion in Dementia with Lewy Bodies), Passivity phenomenon & Von Domarus thinking", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("MSE Serial 7s (100−7 = Concentration), HEADSS (Adolescents) & Defense mechanisms (NOT 'Replacement')", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Lithium in 3rd-trimester pregnancy (INCREASE dose due to ↑GFR!) & Acute mania (Lithium, Valproate, Haloperidol; NOT Amitriptyline)", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          },
+          {
+            title: "Substance Use, Sleep & Psychopharmacology",
+            topics: [
+              t("Delirium tremens (48–72h alcohol withdrawal → Benzodiazepines) & Wernicke vs Korsakoff", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Antipsychotic Acute Dystonia (Benzhexol / Trihexyphenidyl) & Atypicals with least metabolic side effects (Aripiprazole/Ziprasidone)", ["INI-CET", "FMGE", "NEET PG"], true),
+              t("Impulse control matching (Klepto/Pyro/Dipso/Mutilomania), WHO mhGAP (excludes OCD) & Sleep EEG stages", ["INI-CET", "FMGE", "NEET PG"], true)
+            ]
+          }
+        ],
+        pearls: [
+          "In the 3rd trimester of pregnancy, increased GFR clears Lithium faster — monitor levels and INCREASE the dose rather than stopping or switching to Valproate.",
+          "Capgras delusion (loved one replaced by an imposter) is classically linked with Dementia with Lewy Bodies.",
+          "Acute antipsychotic-induced dystonia is treated rapidly with Benzhexol (Trihexyphenidyl) or IV/IM Promethazine/Diphenhydramine."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'neetpg_2026_complete_syllabus_v2';
+    const THEME_KEY = 'neetpg_2026_theme_v2';
+
+    let checkedTopics = {};
+    let viewMode = 'syllabus'; // 'syllabus' | 'sources' | 'flashcards'
+    let phaseFilter = 'all';
+    let sourceFilter = 'all';
+    let repeatedOnly = false;
+    let searchQuery = '';
+    let activeSubjectId = null;
+    let allModulesExpanded = true;
+
+    // Flashcard state
+    let flashcardDeck = [];
+    let currentCardIdx = 0;
+    let isFlipped = false;
+    let fcGotIt = 0;
+    let fcReview = 0;
+
+    // Study Timer state (42m NEET PG section or 25m sprint)
+    let timerPresetMins = 42;
+    let timerSecondsLeft = 42 * 60;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) checkedTopics = JSON.parse(saved);
+      } catch (e) { checkedTopics = {}; }
+
+      try {
+        const theme = localStorage.getItem(THEME_KEY);
+        if (theme === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.getElementById('theme-icon').textContent = '🌙';
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedTopics)); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. TIMER LOGIC (42-MIN NEET PG SECTION / 25-MIN SPRINT)
+    // =========================================================================
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Start';
+      } else {
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (timerSecondsLeft > 0) {
+            timerSecondsLeft--;
+            document.getElementById('timer-display').textContent = formatTime(timerSecondsLeft);
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Start';
+            showToast(`⏱️ ${timerPresetMins}-minute study block complete!`);
+            triggerConfetti();
+          }
+        }, 1000);
+      }
+    }
+
+    function switchTimerPreset() {
+      if (timerInterval) toggleTimer();
+      timerPresetMins = timerPresetMins === 42 ? 25 : 42;
+      timerSecondsLeft = timerPresetMins * 60;
+      document.getElementById('timer-preset-btn').textContent = `${timerPresetMins}m`;
+      document.getElementById('timer-display').textContent = formatTime(timerSecondsLeft);
+      showToast(`⏱️ Timer set to ${timerPresetMins} min (${timerPresetMins === 42 ? 'NEET PG Section' : 'Pomodoro Sprint'})`);
+    }
+
+    function resetTimer() {
+      if (timerInterval) toggleTimer();
+      timerSecondsLeft = timerPresetMins * 60;
+      document.getElementById('timer-display').textContent = formatTime(timerSecondsLeft);
+    }
+
+    // =========================================================================
+    // 5. PROGRESS & STYLING HELPERS
+    // =========================================================================
+    function getTopicKey(subId, modIdx, topIdx) {
+      return `s${subId}_m${modIdx}_t${topIdx}`;
+    }
+
+    function getSubjectStats(sub) {
+      let total = 0, done = 0, hotCount = 0;
+      sub.modules.forEach((m, mi) => {
+        m.topics.forEach((tp, ti) => {
+          total++;
+          if (tp.repeated) hotCount++;
+          if (checkedTopics[getTopicKey(sub.id, mi, ti)]) done++;
+        });
+      });
+      return { done, total, hotCount, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function updateGlobalProgress() {
+      let total = 0, done = 0;
+      SYLLABUS_DATA.forEach(sub => {
+        const st = getSubjectStats(sub);
+        total += st.total;
+        done += st.done;
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const circ = 2 * Math.PI * 23;
+      const offset = circ - (pct / 100) * circ;
+
+      document.getElementById('global-ring').style.strokeDashoffset = offset;
+      document.getElementById('global-pct').textContent = `${pct}%`;
+      document.getElementById('global-checked').textContent = done;
+      document.getElementById('global-total').textContent = total;
+    }
+
+    function getPhaseStyle(phase) {
+      if (phase === 'Pre-Clinical') return { badge: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30', ring: '#06b6d4', iconBg: 'bg-cyan-500/15 border-cyan-500/25' };
+      if (phase === 'Para-Clinical') return { badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30', ring: '#f59e0b', iconBg: 'bg-amber-500/15 border-amber-500/25' };
+      return { badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30', ring: '#10b981', iconBg: 'bg-emerald-500/15 border-emerald-500/25' };
+    }
+
+    function getSourceBadgeHTML(src) {
+      const map = {
+        'NEET PG 2026': 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/30',
+        'NEET PG': 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border-cyan-500/30',
+        'INI-CET': 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30',
+        'FMGE': 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/30'
+      };
+      return `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold border ${map[src] || 'bg-slate-500/15 text-slate-400 border-slate-500/30'}">${src}</span>`;
+    }
+
+    function highlightText(text) {
+      return text
+        .replace(/^([^:]+):/g, '<strong class="text-cyan-600 dark:text-cyan-300">$1:</strong>')
+        .replace(/→/g, '<span class="text-emerald-500 font-bold">→</span>');
+    }
+
+    // =========================================================================
+    // 6. VIEW 1: RENDER SUBJECT-WISE SYLLABUS GRID
+    // =========================================================================
+    function renderSubjectsGrid() {
+      const grid = document.getElementById('subjects-grid');
+      const empty = document.getElementById('empty-state');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = SYLLABUS_DATA.filter(sub => {
+        if (phaseFilter !== 'all' && sub.phase !== phaseFilter) return false;
+
+        // Check if subject has at least one matching topic under sourceFilter & repeatedOnly
+        const matchingTopics = [];
+        sub.modules.forEach(m => {
+          m.topics.forEach(tp => {
+            const matchSrc = sourceFilter === 'all' || tp.sources.includes(sourceFilter);
+            const matchRep = !repeatedOnly || tp.repeated;
+            if (matchSrc && matchRep) matchingTopics.push(tp);
+          });
+        });
+        if (matchingTopics.length === 0) return false;
+
+        if (q) {
+          const inSub = sub.name.toLowerCase().includes(q) || sub.meta.toLowerCase().includes(q);
+          const inMod = sub.modules.some(m => m.title.toLowerCase().includes(q) || m.topics.some(tp => tp.title.toLowerCase().includes(q)));
+          const inPearl = sub.pearls.some(p => p.toLowerCase().includes(q));
+          if (!inSub && !inMod && !inPearl) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const r = 21, circ = 2 * Math.PI * r;
+
+      grid.innerHTML = filtered.map((sub, i) => {
+        const st = getSubjectStats(sub);
+        const ps = getPhaseStyle(sub.phase);
+        const offset = circ - (st.pct / 100) * circ;
+
+        // Grab 2 preview topics matching current filters
+        const previews = [];
+        sub.modules.forEach(m => m.topics.forEach(tp => {
+          if ((sourceFilter === 'all' || tp.sources.includes(sourceFilter)) && (!repeatedOnly || tp.repeated)) {
+            if (previews.length < 2) previews.push(tp);
+          }
+        }));
+
+        return `
+          <article
+            onclick="openSubjectModal(${sub.id})"
+            style="animation-delay: ${Math.min(i * 35, 450)}ms;"
+            class="glass-card rounded-3xl p-5 cursor-pointer flex flex-col justify-between opacity-0 animate-fade-up group"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl border ${ps.iconBg} group-hover:scale-110 transition-transform">
+                    ${sub.icon}
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[11px] font-extrabold text-slate-400">CH ${String(sub.id).padStart(2, '0')}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ps.badge}">${sub.phase}</span>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors leading-tight mt-0.5">
+                      ${sub.name}
+                    </h2>
+                  </div>
+                </div>
+
+                <!-- Circular Mastery Ring -->
+                <div class="relative w-13 h-13 shrink-0 flex items-center justify-center">
+                  <svg class="w-12 h-12" viewBox="0 0 52 52">
+                    <circle cx="26" cy="26" r="${r}" fill="none" stroke="currentColor" stroke-width="4" class="text-slate-200 dark:text-slate-800" />
+                    <circle cx="26" cy="26" r="${r}" fill="none" stroke="${ps.ring}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" class="progress-ring-circle" />
+                  </svg>
+                  <span class="absolute text-[11px] font-extrabold text-slate-700 dark:text-slate-200">${st.pct}%</span>
+                </div>
+              </div>
+
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-3">${sub.meta}</div>
+
+              <div class="flex flex-wrap items-center gap-1.5 mb-3.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-rose-500/12 text-rose-600 dark:text-rose-300 border border-rose-500/25 animate-pulse-glow">
+                  🔥 ${st.hotCount} Hot PYQs
+                </span>
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-200/70 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
+                  📖 ${sub.modules.length} Modules
+                </span>
+                ${st.pct === 100 ? '<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-500">🏆 Mastered</span>' : ''}
+              </div>
+
+              <div class="space-y-1.5 mb-4">
+                ${previews.map(tp => `
+                  <div class="flex items-start gap-1.5 text-xs text-slate-600 dark:text-slate-400">
+                    <span class="text-cyan-500 mt-0.5 shrink-0">▸</span>
+                    <span class="line-clamp-1">${tp.title}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-500 dark:text-slate-400">${st.done}/${st.total} Topics Checked</span>
+              <span class="text-cyan-600 dark:text-cyan-400 group-hover:translate-x-1 transition-transform">Open Syllabus →</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. VIEW 2: RENDER SOURCE-WISE MAP (5 BOOKS)
+    // =========================================================================
+    function renderSourcesView() {
+      const grid = document.getElementById('sources-grid');
+      const colorMap = {
+        rose: 'border-rose-500/35 from-rose-500/10',
+        cyan: 'border-cyan-500/35 from-cyan-500/10',
+        amber: 'border-amber-500/35 from-amber-500/10',
+        emerald: 'border-emerald-500/35 from-emerald-500/10',
+        indigo: 'border-indigo-500/35 from-indigo-500/10'
+      };
+
+      grid.innerHTML = SOURCES_META.map((src, idx) => `
+        <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between border bg-gradient-to-br ${colorMap[src.color]} to-transparent animate-fade-up" style="animation-delay:${idx * 60}ms;">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-slate-900/10 dark:bg-white/10 text-slate-800 dark:text-slate-100">
+                📄 ${src.file}
+              </span>
+              <button onclick="filterByBook('${src.id}')" class="px-3 py-1 rounded-xl text-[11px] font-bold bg-cyan-500 text-white hover:bg-cyan-600 transition-colors">
+                Filter Syllabus →
+              </button>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">${src.title}</h3>
+            <p class="text-xs font-bold text-cyan-600 dark:text-cyan-400 mb-3">${src.edition}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${src.scope}</p>
+            <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/65 border border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 mb-4">
+              <strong class="text-slate-800 dark:text-slate-200">Chapter / Page Mapping:</strong> ${src.chapters}
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Clickable High-Yield Extracts</div>
+            <div class="space-y-1.5">
+              ${src.highlights.map(h => `
+                <button onclick="openSubjectModal(${h.subId})" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100/90 dark:bg-slate-800/75 hover:bg-cyan-500/15 hover:text-cyan-600 dark:hover:text-cyan-300 border border-slate-200/70 dark:border-slate-700/70 transition-all flex items-center justify-between gap-2">
+                  <span class="line-clamp-1">${h.label}</span>
+                  <span class="shrink-0">→</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterByBook(sourceId) {
+      setViewMode('syllabus');
+      setSourceFilter(sourceId);
+      showToast(`🗂️ Filtered syllabus to: ${sourceId}`);
+    }
+
+    // =========================================================================
+    // 8. SUBJECT DETAIL MODAL (ACCORDION MODULES + CHECKBOXES)
+    // =========================================================================
+    function openSubjectModal(subId) {
+      const sub = SYLLABUS_DATA.find(s => s.id === subId);
+      if (!sub) return;
+      activeSubjectId = subId;
+      allModulesExpanded = true;
+
+      const ps = getPhaseStyle(sub.phase);
+      document.getElementById('modal-icon').textContent = sub.icon;
+      document.getElementById('modal-icon').className = `w-14 h-14 rounded-2xl flex items-center justify-center text-3xl border shrink-0 ${ps.iconBg}`;
+      document.getElementById('modal-number').textContent = `Chapter ${String(sub.id).padStart(2, '0')} of 19`;
+      document.getElementById('modal-phase').textContent = sub.phase;
+      document.getElementById('modal-phase').className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${ps.badge}`;
+      document.getElementById('modal-meta').textContent = sub.meta;
+      document.getElementById('modal-title').textContent = sub.name;
+
+      renderModalBody(sub);
+      document.getElementById('subject-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderModalBody(sub) {
+      const st = getSubjectStats(sub);
+      document.getElementById('modal-progress-text').textContent = `${st.done} / ${st.total} Topics (${st.pct}%)`;
+      document.getElementById('modal-progress-bar').style.width = `${st.pct}%`;
+      document.getElementById('modal-toggle-all').textContent = st.pct === 100 ? '↺ Reset Subject' : '✓ Mark All Done';
+      document.getElementById('modal-expand-btn').textContent = allModulesExpanded ? '↕ Collapse All' : '↕ Expand All';
+
+      const modsContainer = document.getElementById('modal-modules-list');
+      modsContainer.innerHTML = sub.modules.map((mod, mi) => {
+        let modDone = 0;
+        mod.topics.forEach((_, ti) => { if (checkedTopics[getTopicKey(sub.id, mi, ti)]) modDone++; });
+
+        return `
+          <div class="rounded-2xl border border-slate-200/80 dark:border-slate-700/75 bg-slate-100/60 dark:bg-slate-900/55 overflow-hidden">
+            <button
+              onclick="toggleAccordion(${mi})"
+              id="acc-btn-${mi}"
+              class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors ${allModulesExpanded ? 'is-open-btn' : ''}"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 text-xs font-extrabold flex items-center justify-center shrink-0">${mi + 1}</span>
+                <span class="text-sm font-extrabold text-slate-900 dark:text-white">${mod.title}</span>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="text-xs font-bold ${modDone === mod.topics.length ? 'text-emerald-500' : 'text-slate-400'}">${modDone}/${mod.topics.length}</span>
+                <svg class="w-4 h-4 text-slate-400 accordion-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+
+            <div id="acc-content-${mi}" class="accordion-content ${allModulesExpanded ? 'is-open' : ''}">
+              <div class="accordion-inner px-3.5 pb-3.5 space-y-2">
+                ${mod.topics.map((tp, ti) => {
+                  const key = getTopicKey(sub.id, mi, ti);
+                  const isChecked = !!checkedTopics[key];
+                  return `
+                    <label
+                      onclick="toggleTopic(${sub.id}, ${mi}, ${ti})"
+                      class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
+                        isChecked
+                          ? 'bg-emerald-500/10 border-emerald-500/35'
+                          : 'bg-white/80 dark:bg-slate-800/65 border-slate-200/80 dark:border-slate-700/70 hover:border-cyan-500/45'
+                      }"
+                    >
+                      <div class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center border-2 shrink-0 transition-all ${
+                        isChecked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-400 dark:border-slate-500'
+                      }">
+                        ${isChecked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
+                      </div>
+                      <div class="flex-1 space-y-1.5">
+                        <div class="text-xs sm:text-sm font-semibold leading-snug ${isChecked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}">
+                          ${tp.title}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          ${tp.repeated ? '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 animate-pulse-glow">🔥 Repeated</span>' : ''}
+                          ${tp.sources.map(s => getSourceBadgeHTML(s)).join('')}
+                        </div>
+                      </div>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Exam Pearls
+      document.getElementById('modal-pearls-list').innerHTML = sub.pearls.map((p, idx) => `
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-100/90 to-amber-50/50 dark:from-slate-800/80 dark:to-slate-900/85 border border-slate-200/80 dark:border-slate-700/75 hover:border-amber-500/45 transition-all">
+          <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-300 mb-2">PEARL ${idx + 1}</span>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">${highlightText(p)}</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleAccordion(modIdx) {
+      const content = document.getElementById(`acc-content-${modIdx}`);
+      const btn = document.getElementById(`acc-btn-${modIdx}`);
+      if (!content || !btn) return;
+      content.classList.toggle('is-open');
+      btn.classList.toggle('is-open-btn');
+    }
+
+    function expandCollapseAllModules() {
+      allModulesExpanded = !allModulesExpanded;
+      const sub = SYLLABUS_DATA.find(s => s.id === activeSubjectId);
+      if (sub) renderModalBody(sub);
+    }
+
+    function toggleTopic(subId, modIdx, topIdx) {
+      const sub = SYLLABUS_DATA.find(s => s.id === subId);
+      if (!sub) return;
+      const prev = getSubjectStats(sub);
+      const key = getTopicKey(subId, modIdx, topIdx);
+      checkedTopics[key] = !checkedTopics[key];
+      saveState();
+
+      const next = getSubjectStats(sub);
+      renderModalBody(sub);
+      updateGlobalProgress();
+      renderSubjectsGrid();
+
+      if (prev.pct < 100 && next.pct === 100) {
+        triggerConfetti();
+        showToast(`🏆 ${sub.name} 100% Mastered!`);
+      }
+    }
+
+    function toggleAllInCurrentSubject() {
+      const sub = SYLLABUS_DATA.find(s => s.id === activeSubjectId);
+      if (!sub) return;
+      const st = getSubjectStats(sub);
+      const target = st.pct < 100;
+      sub.modules.forEach((m, mi) => m.topics.forEach((_, ti) => {
+        checkedTopics[getTopicKey(sub.id, mi, ti)] = target;
+      }));
+      saveState();
+      renderModalBody(sub);
+      updateGlobalProgress();
+      renderSubjectsGrid();
+
+      if (target) {
+        triggerConfetti();
+        showToast(`🏆 ${sub.name} 100% Mastered!`);
+      } else {
+        showToast(`↺ ${sub.name} progress reset`);
+      }
+    }
+
+    function navigateModal(dir) {
+      if (!activeSubjectId) return;
+      let nextId = activeSubjectId + dir;
+      if (nextId < 1) nextId = SYLLABUS_DATA.length;
+      if (nextId > SYLLABUS_DATA.length) nextId = 1;
+      openSubjectModal(nextId);
+    }
+
+    function closeModal() {
+      document.getElementById('subject-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeSubjectId = null;
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'subject-modal') closeModal();
+    }
+
+    // =========================================================================
+    // 9. FILTER & VIEW MODE HANDLERS
+    // =========================================================================
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById('view-syllabus').classList.toggle('hidden', mode !== 'syllabus');
+      document.getElementById('syllabus-filters').classList.toggle('hidden', mode !== 'syllabus');
+      document.getElementById('search-wrapper').classList.toggle('hidden', mode !== 'syllabus');
+      document.getElementById('view-sources').classList.toggle('hidden', mode !== 'sources');
+      document.getElementById('view-flashcards').classList.toggle('hidden', mode !== 'flashcards');
+
+      ['syllabus', 'sources', 'flashcards'].forEach(m => {
+        const btn = document.getElementById(`tab-${m}`);
+        btn.className = m === mode
+          ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+          : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      if (mode === 'sources') renderSourcesView();
+      if (mode === 'flashcards' && flashcardDeck.length === 0) buildFlashcardDeck();
+    }
+
+    function setPhaseFilter(phase) {
+      phaseFilter = phase;
+      document.querySelectorAll('.phase-btn').forEach(b => {
+        b.className = b.dataset.phase === phase
+          ? 'phase-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-cyan-500 text-white shadow-sm'
+          : 'phase-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300';
+      });
+      renderSubjectsGrid();
+    }
+
+    function setSourceFilter(src) {
+      sourceFilter = src;
+      document.querySelectorAll('.source-btn').forEach(b => {
+        b.className = b.dataset.source === src
+          ? 'source-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-500 text-white shadow-sm'
+          : 'source-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300';
+      });
+      renderSubjectsGrid();
+    }
+
+    function toggleRepeatedOnly() {
+      repeatedOnly = !repeatedOnly;
+      const btn = document.getElementById('btn-repeated-toggle');
+      btn.textContent = `🔥 Repeated PYQs Only: ${repeatedOnly ? 'ON' : 'OFF'}`;
+      btn.className = repeatedOnly
+        ? 'ml-auto px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-rose-500 text-white shadow-md shadow-rose-500/25'
+        : 'ml-auto px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 hover:bg-rose-500/25';
+      renderSubjectsGrid();
+    }
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      document.getElementById('clear-search').classList.toggle('hidden', !searchQuery);
+      renderSubjectsGrid();
+    });
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      renderSubjectsGrid();
+    }
+
+    function resetAllFilters() {
+      clearSearch();
+      setPhaseFilter('all');
+      setSourceFilter('all');
+      if (repeatedOnly) toggleRepeatedOnly();
+    }
+
+    // Reset Progress Modal
+    function openResetConfirm() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetConfirm() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      checkedTopics = {};
+      saveState();
+      updateGlobalProgress();
+      renderSubjectsGrid();
+      closeResetConfirm();
+      showToast('↺ All syllabus progress has been reset.');
+    }
+
+    // =========================================================================
+    // 10. VIEW 3: 3D FLASHCARDS (57 HIGH-YIELD CARDS)
+    // =========================================================================
+    function populateFlashcardFilter() {
+      const sel = document.getElementById('fc-subject-filter');
+      SYLLABUS_DATA.forEach(sub => {
+        const opt = document.createElement('option');
+        opt.value = sub.id;
+        opt.textContent = `Ch ${String(sub.id).padStart(2, '0')} • ${sub.name} (${sub.pearls.length} Cards)`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function makePrompt(pearl, subName) {
+      const c = pearl.indexOf(':');
+      if (c > 3 && c < 55) return `${subName} Recall: What is the key exam rule for "${pearl.slice(0, c)}"?`;
+      const words = pearl.split(' ').slice(0, 6).join(' ');
+      return `Complete the ${subName} High-Yield Pearl: "${words}..."`;
+    }
+
+    function buildFlashcardDeck() {
+      const val = document.getElementById('fc-subject-filter').value;
+      flashcardDeck = [];
+      SYLLABUS_DATA.forEach(sub => {
+        if (val !== 'all' && String(sub.id) !== val) return;
+        sub.pearls.forEach(p => {
+          flashcardDeck.push({
+            subId: sub.id, subName: sub.name, icon: sub.icon,
+            prompt: makePrompt(p, sub.name), answer: p
+          });
+        });
+      });
+      currentCardIdx = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (!flashcardDeck.length) return;
+      const card = flashcardDeck[currentCardIdx];
+      document.getElementById('flashcard-inner').classList.toggle('is-flipped', isFlipped);
+      document.getElementById('fc-counter').textContent = `${currentCardIdx + 1} / ${flashcardDeck.length}`;
+      document.getElementById('fc-front-subject').textContent = `${card.icon} Ch ${String(card.subId).padStart(2, '0')} • ${card.subName}`;
+      document.getElementById('fc-front-text').textContent = card.prompt;
+      document.getElementById('fc-back-subject').textContent = `💎 ${card.subName} Pearl`;
+      document.getElementById('fc-back-text').innerHTML = highlightText(card.answer);
+    }
+
+    function flipFlashcard() {
+      isFlipped = !isFlipped;
+      document.getElementById('flashcard-inner').classList.toggle('is-flipped', isFlipped);
+    }
+
+    function nextFlashcard() {
+      isFlipped = false;
+      currentCardIdx = (currentCardIdx + 1) % flashcardDeck.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      isFlipped = false;
+      currentCardIdx = (currentCardIdx - 1 + flashcardDeck.length) % flashcardDeck.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = flashcardDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [flashcardDeck[i], flashcardDeck[j]] = [flashcardDeck[j], flashcardDeck[i]];
+      }
+      currentCardIdx = 0;
+      isFlipped = false;
+      renderFlashcard();
+      showToast('🔀 Flashcard deck shuffled!');
+    }
+
+    function markGotIt() {
+      fcGotIt++;
+      document.getElementById('fc-got-it-badge').textContent = `✅ Got It: ${fcGotIt}`;
+      nextFlashcard();
+    }
+
+    function markReviewAgain() {
+      fcReview++;
+      document.getElementById('fc-review-badge').textContent = `🔁 Review: ${fcReview}`;
+      // Push current card to end of deck for spaced repetition
+      flashcardDeck.push(flashcardDeck[currentCardIdx]);
+      showToast('🔁 Added to end of deck for review!');
+      nextFlashcard();
+    }
+
+    // =========================================================================
+    // 11. TOASTS, CONFETTI & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-2xl bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl border border-cyan-500/30 animate-fade-up';
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#6366f1'];
+      const parts = Array.from({ length: 85 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 240,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 15,
+        vy: Math.random() * -13 - 4,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        parts.forEach(p => {
+          if (p.life <= 0) return;
+          alive = true;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.36; p.life -= 0.017;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        });
+        if (alive) requestAnimationFrame(loop);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      loop();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (activeSubjectId !== null) closeModal();
+        closeResetConfirm();
+      }
+      if (viewMode === 'flashcards' && activeSubjectId === null) {
+        if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+        else if (e.key === 'ArrowRight') nextFlashcard();
+        else if (e.key === 'ArrowLeft') prevFlashcard();
+      }
+    });
+
+    // =========================================================================
+    // 12. INITIALIZE APPLICATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      populateFlashcardFilter();
+      updateGlobalProgress();
+      renderSubjectsGrid();
+    });
+  </script>
+</body>
+</html>
